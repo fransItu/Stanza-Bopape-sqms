@@ -1,0 +1,1 @@
+<?php require_once __DIR__.'/../includes/bootstrap.php'; require_role(['admin']); page_header('Settings'); ?><h1>Settings</h1><div class='card'>Core settings are stored in system_settings. A full settings editor can be added in the next iteration.</div><?php page_footer(); ?>

@@ -1,0 +1,1 @@
+<?php require_once __DIR__.'/../includes/bootstrap.php'; require_role(['patient']); page_header('Notifications'); ?><h1>Notifications</h1><div class='card'>In-app notification storage is included; automated queue alerts are prepared for the next iteration.</div><?php page_footer(); ?>

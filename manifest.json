@@ -1,0 +1,9 @@
+{
+  "name": "Stanza Bopape CHC Smart Queue Management System",
+  "short_name": "SBCHC Queue",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f8",
+  "theme_color": "#087984",
+  "icons": []
+}

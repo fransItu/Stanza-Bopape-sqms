@@ -1,0 +1,5 @@
+<?php
+require_once __DIR__.'/../includes/bootstrap.php'; require_role(['admin','facility_manager']);
+$a=db()->query("SELECT COUNT(*) total,SUM(status='checked_in') checked_in,SUM(status='no_show') no_show FROM appointments WHERE appointment_date=CURDATE()")->fetch_assoc();
+$v=db()->query("SELECT COUNT(*) total,SUM(status='completed') completed FROM patient_visits WHERE visit_date=CURDATE()")->fetch_assoc();
+page_header('Patient Flow');?><h1>Phase 2 Patient Flow</h1><div class="stats"><div class="stat"><span>Appointments</span><b><?=(int)$a['total']?></b></div><div class="stat"><span>Checked in</span><b><?=(int)$a['checked_in']?></b></div><div class="stat"><span>No shows</span><b><?=(int)$a['no_show']?></b></div><div class="stat"><span>Visits</span><b><?=(int)$v['total']?></b></div><div class="stat"><span>Completed visits</span><b><?=(int)$v['completed']?></b></div></div><p><a class="button" href="<?=app_url('admin/appointment_slots.php')?>">Manage appointment capacity</a></p><?php page_footer();?>

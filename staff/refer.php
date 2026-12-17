@@ -1,0 +1,8 @@
+<?php
+require_once __DIR__.'/../includes/bootstrap.php'; require_role(['staff','admin']);
+$services=db()->query("SELECT id,name FROM services WHERE active=1 ORDER BY name")->fetch_all(MYSQLI_ASSOC);
+if($_SERVER['REQUEST_METHOD']==='POST'){csrf_verify();$vid=(int)$_POST['visit_id'];$to=(int)$_POST['to_service_id'];$reason=trim($_POST['reason']??'');$uid=(int)current_user()['id'];
+$s=db()->prepare("SELECT patient_id FROM patient_visits WHERE id=? AND visit_date=CURDATE()");$s->bind_param("i",$vid);$s->execute();$v=$s->get_result()->fetch_assoc();
+if($v){$r=db()->prepare("INSERT INTO internal_referrals(visit_id,to_service_id,referred_by,reason) VALUES(?,?,?,?)");$r->bind_param("iiis",$vid,$to,$uid,$reason);$r->execute();create_ticket((int)$v['patient_id'],$to,$uid,'normal');flash('success','Patient routed to the next service queue.');}redirect('staff/refer.php');}
+$visits=db()->query("SELECT v.id,v.visit_reference,p.full_name FROM patient_visits v JOIN patients p ON p.id=v.patient_id WHERE v.visit_date=CURDATE() AND v.status NOT IN('completed','cancelled') ORDER BY v.checked_in_at DESC")->fetch_all(MYSQLI_ASSOC);
+page_header('Internal Referral');?><h1>Internal Referral</h1><div class="card"><form method="post"><?=csrf_field()?><label>Visit<select name="visit_id"><?php foreach($visits as $v):?><option value="<?=$v['id']?>"><?=e($v['visit_reference'].' — '.$v['full_name'])?></option><?php endforeach;?></select></label><label>Next service<select name="to_service_id"><?php foreach($services as $s):?><option value="<?=$s['id']?>"><?=e($s['name'])?></option><?php endforeach;?></select></label><label>Reason<input name="reason" maxlength="500"></label><button>Route patient</button></form></div><?php page_footer();?>

@@ -1,0 +1,1 @@
+<?php require_once __DIR__.'/../includes/bootstrap.php'; require_role(['patient']); page_header('Join Queue'); ?><h1>Join Queue</h1><div class='card'>For Phase 1, reception confirms service selection and creates the queue ticket. This prevents incorrect self-routing before CHC workflows are approved.</div><?php page_footer(); ?>

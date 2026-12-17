@@ -1,0 +1,1 @@
+<?php require_once __DIR__.'/../includes/bootstrap.php'; require_role(['admin']); page_header('Users'); ?><h1>Users</h1><div class='card'>Phase 1 starter includes seeded staff accounts. User-management CRUD is the next hardening item before production.</div><?php page_footer(); ?>

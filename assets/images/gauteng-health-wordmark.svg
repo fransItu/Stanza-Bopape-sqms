@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="110" viewBox="0 0 520 110">
+<rect width="520" height="110" fill="white"/>
+<circle cx="50" cy="55" r="40" fill="#1f5aa6"/>
+<path d="M50 20 L58 43 L83 43 L63 58 L70 82 L50 67 L30 82 L37 58 L17 43 L42 43 Z" fill="#f3b51b"/>
+<text x="105" y="38" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#1f5aa6">GAUTENG PROVINCE</text>
+<text x="105" y="66" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#d99b00">HEALTH</text>
+<text x="105" y="89" font-family="Arial,sans-serif" font-size="16" fill="#222">REPUBLIC OF SOUTH AFRICA</text>
+</svg>
